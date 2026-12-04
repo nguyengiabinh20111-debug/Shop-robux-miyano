@@ -52,11 +52,6 @@
         <div class="form-box">
             <h2 style="margin-bottom:18px">Điền thông tin đơn hàng</h2>
             <input type="text" id="tenroblox" placeholder="Tên Roblox gốc">
-            <select id="loairobux" onchange="capNhatLoaiTaiKhoan(); tinhTien();">
-                <option value="">Chọn loại Robux</option>
-                <option value="volien">Robux Vô Liền</option>
-                <option value="120h">Robux 120h</option>
-            </select>
             <select id="loaitk">
                 <option value="">Chọn loại tài khoản Roblox</option>
                 <option value="vng">Roblox VNG</option>
@@ -70,36 +65,16 @@
     </div>
 
     <script>
-        function capNhatLoaiTaiKhoan(){
-            const loaiRobux = document.getElementById('loairobux').value;
-            const loaiTK = document.getElementById('loaitk');
-            loaiTK.innerHTML = '';
-            if(loaiRobux === 'volien'){
-                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="quocte">Roblox Quốc Tế</option>`;
-            }else if(loaiRobux === '120h'){
-                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="vng">Roblox VNG</option>`;
-            }else{
-                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="vng">Roblox VNG</option><option value="quocte">Roblox Quốc Tế</option>`;
-            }
-        }
-
         function tinhTien(){
             const robuxKhachMuon = parseInt(document.getElementById('sorobux').value);
-            const loai = document.getElementById('loairobux').value;
             const ketqua = document.getElementById('ketquaTien');
 
-            if(!robuxKhachMuon || robuxKhachMuon <= 0 || !loai){
+            if(!robuxKhachMuon || robuxKhachMuon <= 0){
                 ketqua.style.display = 'none';
                 return;
             }
 
-            let tien;
-            if(loai === 'volien'){
-                tien = Math.ceil(robuxKhachMuon / 36 * 10000);
-            }else if(loai === '120h'){
-                const robuxCanTao = Math.ceil(robuxKhachMuon / (1 - 0.30));
-                tien = Math.ceil(robuxCanTao / 36 * 10000);
-            }
+            const tien = Math.ceil(robuxKhachMuon / 36 * 10000);
 
             ketqua.innerHTML = `💵 Số tiền cần chuyển: <strong>${tien.toLocaleString('vi-VN')} VNĐ</strong><br><small>Vui lòng gửi đúng 100% số tiền phía trên!</small>`;
             ketqua.style.display = 'block';
@@ -107,7 +82,6 @@
 
         function guiDonHang(){
             const tenroblox = document.getElementById('tenroblox').value;
-            const loairobux = document.getElementById('loairobux').value;
             const loaitk = document.getElementById('loaitk').value;
             const sorobux = document.getElementById('sorobux').value;
             const noidung = document.getElementById('noidung').value;
