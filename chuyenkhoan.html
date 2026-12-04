@@ -52,10 +52,15 @@
         <div class="form-box">
             <h2 style="margin-bottom:18px">Điền thông tin đơn hàng</h2>
             <input type="text" id="tenroblox" placeholder="Tên Roblox gốc">
-            <select id="loairobux" onchange="tinhTien()">
+            <select id="loairobux" onchange="capNhatLoaiTaiKhoan(); tinhTien();">
                 <option value="">Chọn loại Robux</option>
                 <option value="volien">Robux Vô Liền</option>
                 <option value="120h">Robux 120h</option>
+            </select>
+            <select id="loaitk">
+                <option value="">Chọn loại tài khoản Roblox</option>
+                <option value="vng">Roblox VNG</option>
+                <option value="quocte">Roblox Quốc Tế</option>
             </select>
             <input type="number" id="sorobux" placeholder="Số Robux muốn mua" oninput="tinhTien()">
             <div id="ketquaTien" class="tinh-tien"></div>
@@ -65,6 +70,19 @@
     </div>
 
     <script>
+        function capNhatLoaiTaiKhoan(){
+            const loaiRobux = document.getElementById('loairobux').value;
+            const loaiTK = document.getElementById('loaitk');
+            loaiTK.innerHTML = '';
+            if(loaiRobux === 'volien'){
+                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="quocte">Roblox Quốc Tế</option>`;
+            }else if(loaiRobux === '120h'){
+                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="vng">Roblox VNG</option>`;
+            }else{
+                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="vng">Roblox VNG</option><option value="quocte">Roblox Quốc Tế</option>`;
+            }
+        }
+
         function tinhTien(){
             const robuxKhachMuon = parseInt(document.getElementById('sorobux').value);
             const loai = document.getElementById('loairobux').value;
@@ -77,10 +95,8 @@
 
             let tien;
             if(loai === 'volien'){
-                // VÔ LIỀN: KHÔNG TRỪ PHÍ GÌ
                 tien = Math.ceil(robuxKhachMuon / 36 * 10000);
             }else if(loai === '120h'){
-                // 120H: CỘNG THÊM 30% THUẾ ROBLOX
                 const robuxCanTao = Math.ceil(robuxKhachMuon / (1 - 0.30));
                 tien = Math.ceil(robuxCanTao / 36 * 10000);
             }
@@ -92,6 +108,7 @@
         function guiDonHang(){
             const tenroblox = document.getElementById('tenroblox').value;
             const loairobux = document.getElementById('loairobux').value;
+            const loaitk = document.getElementById('loaitk').value;
             const sorobux = document.getElementById('sorobux').value;
             const noidung = document.getElementById('noidung').value;
             alert("✅ Đơn hàng chuyển khoản đã được gửi! Admin sẽ duyệt sớm nhất có thể!");
