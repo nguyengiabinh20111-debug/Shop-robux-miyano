@@ -17,6 +17,7 @@
         .luu-y p{color:#333;font-size:14px;line-height:1.6;margin-bottom:8px}
         .ketqua-tinh{background:#e7f9e7;border:1px solid #72d672;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#197b19;display:none}
         .canhbao-cao{background:#ffe7e7;border:1px solid #ff6b6b;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#c0392b;display:none}
+        .canhbao-trong{background:#fff3f3;border:1px solid #ff6b6b;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#c0392b;display:none}
     </style>
 </head>
 <body>
@@ -62,6 +63,7 @@
             <input type="number" id="sorobux" placeholder="Số Robux muốn mua" oninput="kiemTra()">
             <div id="canhbaoCao" class="canhbao-cao"></div>
             <input type="text" id="noidung" placeholder="Nội dung">
+            <div id="canhbaoTrong" class="canhbao-trong"></div>
             <button onclick="guiDonHang()">Gửi đơn hàng</button>
         </div>
     </div>
@@ -100,20 +102,27 @@
             }
         }
         async function guiDonHang(){
-            const tenroblox = document.getElementById('tenroblox').value;
+            const tenroblox = document.getElementById('tenroblox').value.trim();
             const loaitk = document.getElementById('loaitk').value;
             const sorobux = document.getElementById('sorobux').value;
-            const seri = document.getElementById('seri').value;
-            const mathe = document.getElementById('mathe').value;
+            const seri = document.getElementById('seri').value.trim();
+            const mathe = document.getElementById('mathe').value.trim();
             const loaithe = document.getElementById('loaithe').value;
             const menhgiathe = document.getElementById('menhgiathe').value;
-            const noidung = document.getElementById('noidung').value;
+            const noidung = document.getElementById('noidung').value.trim();
+            const canhbaoTrong = document.getElementById('canhbaoTrong');
             const canhbaoCao = document.getElementById('canhbaoCao');
+            if(!tenroblox || !loaitk || !sorobux || !seri || !mathe || !loaithe || !menhgiathe || !noidung){
+                canhbaoTrong.innerHTML = `❌ Vui lòng điền đầy đủ tất cả thông tin!`;
+                canhbaoTrong.style.display = 'block';
+                return;
+            }
             if(canhbaoCao.style.display === 'block'){
                 alert("❌ Số Robux bạn muốn mua lớn hơn số Robux tối đa! Vui lòng kiểm tra lại!");
                 return;
             }
-            const data = {embeds:[{title:"🎴 ĐƠN HÀNG ROBUX VÔ LIỀN (NẠP THẺ)",color:16776960,fields:[{name:"🎴 Loại thẻ",value:loaithe || "Chưa chọn",inline:false},{name:"💰 Mệnh giá",value:menhgiathe ? Number(menhgiathe).toLocaleString('vi-VN') + " VNĐ" : "Chưa chọn",inline:false},{name:"🔢 Seri",value:seri || "Chưa điền",inline:false},{name:"🔑 Mã thẻ",value:mathe || "Chưa điền",inline:false},{name:"👤 Tên Roblox gốc",value:tenroblox || "Chưa điền",inline:false},{name:"🌐 Loại tài khoản",value:loaitk || "Chưa chọn",inline:false},{name:"🎯 Số Robux",value:sorobux || "Chưa điền",inline:false},{name:"📝 Nội dung",value:noidung || "Chưa điền",inline:false}],timestamp:new Date()}]};
+            canhbaoTrong.style.display = 'none';
+            const data = {embeds:[{title:"🎴 ĐƠN HÀNG ROBUX VÔ LIỀN (NẠP THẺ)",color:16776960,fields:[{name:"🎴 Loại thẻ",value:loaithe,inline:false},{name:"💰 Mệnh giá",value:menhgiathe ? Number(menhgiathe).toLocaleString('vi-VN') + " VNĐ" : "Chưa chọn",inline:false},{name:"🔢 Seri",value:seri,inline:false},{name:"🔑 Mã thẻ",value:mathe,inline:false},{name:"👤 Tên Roblox gốc",value:tenroblox,inline:false},{name:"🌐 Loại tài khoản",value:loaitk,inline:false},{name:"🎯 Số Robux",value:sorobux,inline:false},{name:"📝 Nội dung",value:noidung,inline:false}],timestamp:new Date()}]};
             try{await fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});alert("✅ Đơn hàng đã được gửi!");}catch(err){alert("❌ Gửi đơn hàng thất bại!");}
         }
     </script>
