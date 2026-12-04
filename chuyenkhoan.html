@@ -3,75 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>🛒 Shop Miyano🐬</title>
+    <title>💳 Chuyển Khoản | Shop Miyano🐬</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-        body{background:linear-gradient(135deg,#fff0e4,#ffe8d6,#ffe0c8);min-height:100vh;padding-bottom:85px}
-        .top-banner{padding:16px;display:flex;justify-content:center;align-items:center;flex-direction:column;position:relative}
-        .discord-icon{position:absolute;right:16px;top:20px;width:42px;height:42px;border-radius:50%;background:#5865F2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,0.15)}
-        .avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;margin-bottom:12px;border:3px solid #ffb888;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
-        .top-banner h1{color:#222;font-size:26px;font-weight:bold}
-        .container{padding:16px}
-        .title-blox{text-align:center;margin:25px 0}
-        .title-blox h2{font-size:36px;color:#ff9a66;font-weight:900;text-shadow:0 0 8px #ffb888}
-        .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-        .card{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.12)}
-        .card-img{height:160px;width:100%;object-fit:cover}
-        .card-body{padding:14px}
-        .card-title{color:#222;font-size:15px;font-weight:bold;margin-bottom:8px}
-        .sale-tag{display:inline-block;background:#ff7b47;color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:bold}
-        .nav-bottom{position:fixed;bottom:0;left:0;width:100%;background:#fff8f0;display:flex;justify-content:space-evenly;padding:12px 0;border-top:1px solid #ffd2b0}
-        .nav-item{color:#555;text-align:center;font-size:14px;text-decoration:none;flex:1}
-        .nav-item.active{color:#ff9a66;font-weight:bold}
+        body{background:linear-gradient(135deg,#fff0e4,#ffe8d6,#ffe0c8);min-height:100vh;padding:20px}
+        .container{max-width:420px;margin:0 auto}
+        .back-btn{display:inline-flex;align-items:center;color:#222;text-decoration:none;font-size:15px;margin-bottom:25px;padding:8px 12px;background:#fff8f0;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.12)}
+        .box{background:#fff;border-radius:22px;padding:24px;text-align:center;margin-bottom:20px;box-shadow:0 5px 18px rgba(0,0,0,0.15)}
+        .qrcode{width:350px;height:350px;border-radius:14px;margin:0 auto 16px;object-fit:cover}
+        h2{color:#222;margin-bottom:12px;font-size:22px}
+        p{color:#444;margin-bottom:6px;font-size:16px}
+        .form-box{background:#fff;border-radius:22px;padding:24px;margin-bottom:20px;box-shadow:0 5px 18px rgba(0,0,0,0.15)}
+        input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:14px;font-size:16px}
+        button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#ffb888,#ff9a66);color:#fff;font-weight:bold;font-size:17px;cursor:pointer}
+        .luu-y{background:#fffcf0;border:1px solid #ffe89c;border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
+        .luu-y h3{color:#b47900;margin-bottom:10px;font-size:17px}
+        .luu-y p{color:#333;font-size:14px;line-height:1.6;margin-bottom:8px}
+        .gia{background:#fff8f0;border:1px solid #ffd2b0;border-radius:18px;padding:16px;margin-bottom:20px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
+        .gia h3{color:#c46210;margin-bottom:8px;font-size:17px}
+        .gia p{color:#222;font-weight:bold;font-size:16px}
     </style>
 </head>
 <body>
-    <div class="top-banner">
-        <a href="https://discord.gg/uqhEpzXy9q" target="_blank" class="discord-icon">💬</a>
-        <img src="avatar.png" class="avatar" alt="Avatar Shop Miyano">
-        <h1>Shop Miyano🐬</h1>
-    </div>
-
     <div class="container">
-        <div class="title-blox">
-            <h2>ROBUX SHOP</h2>
+        <a href="index.html" class="back-btn">⬅️ Quay lại</a>
+
+        <div class="gia">
+            <h3>💰 BẢNG GIÁ</h3>
+            <p>✅ Vô liền: 10.000đ = 36 Robux</p>
+            <p>✅ 120h: 10.000đ = 63 Robux</p>
         </div>
 
-        <div class="grid">
-            <div class="card" onclick="window.location.href='chuyenkhoan.html'">
-                <img src="volien.png" class="card-img" alt="Robux Vô Liền">
-                <div class="card-body">
-                    <div class="card-title">Robux Vô Liền (Chuyển khoản)</div>
-                    <span class="sale-tag">Giá tốt nhất</span>
-                </div>
-            </div>
-            <div class="card" onclick="window.location.href='chuyenkhoan.html'">
-                <img src="120h.png" class="card-img" alt="Robux 120h">
-                <div class="card-body">
-                    <div class="card-title">Robux 120h (Chuyển khoản)</div>
-                    <span class="sale-tag">Nhiều Robux hơn</span>
-                </div>
-            </div>
-            <div class="card" onclick="window.location.href='napthe.html'">
-                <img src="volien.png" class="card-img" alt="Robux Vô Liền">
-                <div class="card-body">
-                    <div class="card-title">Robux Vô Liền (Nạp thẻ)</div>
-                    <span class="sale-tag">Dùng thẻ Viettel</span>
-                </div>
-            </div>
-            <div class="card" onclick="window.location.href='napthe.html'">
-                <img src="120h.png" class="card-img" alt="Robux 120h">
-                <div class="card-body">
-                    <div class="card-title">Robux 120h (Nạp thẻ)</div>
-                    <span class="sale-tag">Nhiều Robux hơn</span>
-                </div>
-            </div>
+        <div class="luu-y">
+            <h3>⚠️ LƯU Ý QUAN TRỌNG</h3>
+            <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
+            <p>✅ <strong>Robux 120h:</strong> Bạn hãy tạo Gamepass để có thể mua Robux 120h, bạn sẽ chờ 5 ngày để nhận được Robux. Robux 120h chưa tính thuế nền tảng!</p>
+            <p>✅ <strong>Điền thông tin xong hãy chờ admin duyệt đơn sớm nhất, nếu quá lâu hãy liên hệ admin!</strong></p>
+        </div>
+
+        <div class="box">
+            <img src="qrcode.png" class="qrcode" alt="Mã QR ZaloPay">
+            <h2>Chuyển khoản ZaloPay</h2>
+            <p><strong>Tên tài khoản:</strong> Nguyễn Gia Bình</p>
+            <p><strong>Số tài khoản:</strong> 0383292439</p>
+        </div>
+
+        <div class="form-box">
+            <h2 style="margin-bottom:18px">Điền thông tin đơn hàng</h2>
+            <input type="text" id="tenroblox" placeholder="Tên Roblox gốc">
+            <select id="loaitk">
+                <option value="">Chọn loại tài khoản Roblox</option>
+                <option value="vng">Roblox VNG</option>
+                <option value="quocte">Roblox Quốc Tế</option>
+            </select>
+            <input type="text" id="sorobux" placeholder="Số Robux muốn mua">
+            <input type="text" id="noidung" placeholder="Nội dung chuyển khoản">
+            <button onclick="guiDonHang()">Gửi đơn hàng</button>
         </div>
     </div>
 
-    <div class="nav-bottom">
-        <a href="#" class="nav-item active">🏠 Trang chủ</a>
-        <a href="#" class="nav-item">🔍 Tìm kiếm</a>
-    </div>
+    <script>
+        function guiDonHang(){
+            const tenroblox = document.getElementById('tenroblox').value;
+            const loaitk = document.getElementById('loaitk').value;
+            const sorobux = document.getElementById('sorobux').value;
+            const noidung = document.getElementById('noidung').value;
+            alert("✅ Đơn hàng chuyển khoản đã được gửi! Admin sẽ duyệt sớm nhất có thể!");
+        }
+    </script>
 </body>
 </html>
