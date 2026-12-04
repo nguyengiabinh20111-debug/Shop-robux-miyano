@@ -18,11 +18,12 @@
         .ketqua-tinh{background:#e7f9e7;border:1px solid #72d672;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#197b19;display:none}
         .qr-box{background:#fff;border-radius:16px;padding:16px;text-align:center;margin-bottom:20px;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
         .qr-box img{width:280px;border-radius:12px}
+        .canhbao-trong{background:#fff3f3;border:1px solid #ff6b6b;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#c0392b;display:none}
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="chonloai.html" class="back-btn">⬅️ Quay lại</a>
+        <a href="index.html" class="back-btn">⬅️ Quay lại</a>
         <div class="qr-box">
             <h3>📱 Mã QR Thanh Toán</h3>
             <img src="qrcode.png" alt="Mã QR">
@@ -46,6 +47,7 @@
             <input type="number" id="sorobux" placeholder="Số Robux muốn mua" oninput="tinhTien()">
             <div id="ketqua" class="ketqua-tinh"></div>
             <input type="text" id="noidung" placeholder="Nội dung chuyển khoản">
+            <div id="canhbaoTrong" class="canhbao-trong"></div>
             <button onclick="guiDonHang()">Gửi đơn hàng</button>
         </div>
     </div>
@@ -63,11 +65,18 @@
             ketqua.style.display = 'block';
         }
         async function guiDonHang(){
-            const tenroblox = document.getElementById('tenroblox').value;
+            const tenroblox = document.getElementById('tenroblox').value.trim();
             const loaitk = document.getElementById('loaitk').value;
             const sorobux = document.getElementById('sorobux').value;
-            const noidung = document.getElementById('noidung').value;
-            const data = {embeds:[{title:"💳 ĐƠN HÀNG ROBUX VÔ LIỀN (CHUYỂN KHOẢN)",color:39423,fields:[{name:"👤 Tên Roblox gốc",value:tenroblox || "Chưa điền",inline:false},{name:"🌐 Loại tài khoản",value:loaitk || "Chưa chọn",inline:false},{name:"🎯 Số Robux",value:sorobux || "Chưa điền",inline:false},{name:"📝 Nội dung",value:noidung || "Chưa điền",inline:false}],timestamp:new Date()}]};
+            const noidung = document.getElementById('noidung').value.trim();
+            const canhbaoTrong = document.getElementById('canhbaoTrong');
+            if(!tenroblox || !loaitk || !sorobux || !noidung){
+                canhbaoTrong.innerHTML = `❌ Vui lòng điền đầy đủ tất cả thông tin!`;
+                canhbaoTrong.style.display = 'block';
+                return;
+            }
+            canhbaoTrong.style.display = 'none';
+            const data = {embeds:[{title:"💳 ĐƠN HÀNG ROBUX VÔ LIỀN (CHUYỂN KHOẢN)",color:39423,fields:[{name:"👤 Tên Roblox gốc",value:tenroblox,inline:false},{name:"🌐 Loại tài khoản",value:loaitk,inline:false},{name:"🎯 Số Robux",value:sorobux,inline:false},{name:"📝 Nội dung",value:noidung,inline:false}],timestamp:new Date()}]};
             try{await fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});alert("✅ Đơn hàng đã được gửi!");}catch(err){alert("❌ Gửi đơn hàng thất bại!");}
         }
     </script>
