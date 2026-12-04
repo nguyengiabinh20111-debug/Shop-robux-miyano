@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>🛒 Shop Miyano🐬</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+        body{background:#141a30;min-height:100vh;padding-bottom:85px}
+        .top-banner{background:#0f1424;padding:16px;display:flex;justify-content:center;align-items:center}
+        .top-banner h1{color:#fff;font-size:24px;font-weight:bold}
+        .container{padding:16px}
+        .title-blox{text-align:center;margin:25px 0}
+        .title-blox h2{font-size:36px;color:#4fb8ff;font-weight:900;text-shadow:0 0 8px #0055aa}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .card{background:#1b2340;border-radius:16px;overflow:hidden}
+        .card-img{height:160px;background:#2c3860;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:bold}
+        .card-body{padding:14px}
+        .card-title{color:#fff;font-size:15px;font-weight:bold;margin-bottom:8px}
+        .sale-tag{display:inline-block;background:#e74c3c;color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:bold}
+        /* Thanh điều hướng dưới */
+        .nav-bottom{position:fixed;bottom:0;left:0;width:100%;background:#0f1424;display:flex;justify-content:space-evenly;padding:12px 0;border-top:1px solid #222b4b}
+        .nav-item{color:#7788bb;text-align:center;font-size:14px;text-decoration:none;flex:1}
+        .nav-item.active{color:#4fb8ff;font-weight:bold}
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        <h1>Shop Miyano🐬</h1>
+    </div>
+
+    <div class="container">
+        <div class="title-blox">
+            <h2>ROBUX SHOP</h2>
+        </div>
+
+        <div class="grid">
+            <!-- Thẻ 1 -->
+            <div class="card">
+                <div class="card-img">⚡ VÔ LIỀN - BANK</div>
+                <div class="card-body">
+                    <div class="card-title">Robux Vô Liền (Chuyển khoản)</div>
+                    <span class="sale-tag">Giá tốt nhất</span>
+                </div>
+            </div>
+            <!-- Thẻ 2 -->
+            <div class="card">
+                <div class="card-img">⏳ 120H - BANK</div>
+                <div class="card-body">
+                    <div class="card-title">Robux 120h (Chuyển khoản)</div>
+                    <span class="sale-tag">Nhiều Robux hơn</span>
+                </div>
+            </div>
+            <!-- Thẻ 3 -->
+            <div class="card">
+                <div class="card-img">⚡ VÔ LIỀN - THẺ</div>
+                <div class="card-body">
+                    <div class="card-title">Robux Vô Liền (Nạp thẻ)</div>
+                    <span class="sale-tag">Dùng thẻ Viettel</span>
+                </div>
+            </div>
+            <!-- Thẻ 4 -->
+            <div class="card">
+                <div class="card-img">⏳ 120H - THẺ</div>
+                <div class="card-body">
+                    <div class="card-title">Robux 120h (Nạp thẻ)</div>
+                    <span class="sale-tag">Nhiều Robux hơn</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanh điều hướng dưới -->
+    <div class="nav-bottom">
+        <a href="#" class="nav-item active">🏠 Trang chủ</a>
+        <a href="#" class="nav-item">🔍 Tìm kiếm</a>
+    </div>
+</body>
+</html>
