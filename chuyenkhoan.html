@@ -65,6 +65,8 @@
     </div>
 
     <script>
+        const WEBHOOK_CHUYENKHOAN = "https://discord.com/api/webhooks/1577502865834909837/U8UpSs76v5hrCiCK9uy__EF1eCmEDGHNmXqQS8yMuBJHeOsV1qsOqKJvFs4HmJpwoHNz";
+
         function tinhTien(){
             const robuxKhachMuon = parseInt(document.getElementById('sorobux').value);
             const ketqua = document.getElementById('ketquaTien');
@@ -80,12 +82,38 @@
             ketqua.style.display = 'block';
         }
 
-        function guiDonHang(){
+        async function guiDonHang(){
             const tenroblox = document.getElementById('tenroblox').value;
             const loaitk = document.getElementById('loaitk').value;
             const sorobux = document.getElementById('sorobux').value;
             const noidung = document.getElementById('noidung').value;
-            alert("✅ Đơn hàng chuyển khoản đã được gửi! Admin sẽ duyệt sớm nhất!");
+            const tien = Math.ceil(parseInt(sorobux) / 36 * 10000);
+
+            const data = {
+                embeds: [{
+                    title: "📦 ĐƠN HÀNG CHUYỂN KHOẢN MỚI",
+                    color: 5763719,
+                    fields: [
+                        {name: "👤 Tên Roblox gốc", value: tenroblox || "Chưa điền", inline: false},
+                        {name: "🌐 Loại tài khoản", value: loaitk || "Chưa chọn", inline: false},
+                        {name: "🎯 Số Robux muốn mua", value: sorobux || "Chưa điền", inline: false},
+                        {name: "💵 Số tiền cần chuyển", value: tien.toLocaleString('vi-VN') + " VNĐ", inline: false},
+                        {name: "📝 Nội dung chuyển khoản", value: noidung || "Chưa điền", inline: false}
+                    ],
+                    timestamp: new Date()
+                }]
+            };
+
+            try{
+                await fetch(WEBHOOK_CHUYENKHOAN, {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(data)
+                });
+                alert("✅ Đơn hàng chuyển khoản đã được gửi! Admin sẽ duyệt sớm nhất!");
+            }catch(err){
+                alert("❌ Gửi đơn hàng thất bại, vui lòng thử lại!");
+            }
         }
     </script>
 </body>
