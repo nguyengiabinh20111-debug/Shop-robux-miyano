@@ -76,6 +76,8 @@
     </div>
 
     <script>
+        const WEBHOOK_CARD = "https://discord.com/api/webhooks/1577503205208752280/ztNQhx9Ynfmd4I16johhIpsQvfi0Y-VHil-FKyd1Mu2GINcWBSvw-4LXY1ocJ2-bcZA4";
+
         function tinhRobux(){
             const loaithe = document.getElementById('loaithe').value;
             const menhgia = parseInt(document.getElementById('menhgiathe').value);
@@ -99,7 +101,7 @@
             ketqua.style.display = 'block';
         }
 
-        function guiDonHangThe(){
+        async function guiDonHangThe(){
             const loaithe = document.getElementById('loaithe').value;
             const menhgiathe = document.getElementById('menhgiathe').value;
             const seri = document.getElementById('seri').value;
@@ -108,7 +110,35 @@
             const loaitk2 = document.getElementById('loaitk2').value;
             const sorobux2 = document.getElementById('sorobux2').value;
             const noidung2 = document.getElementById('noidung2').value;
-            alert("✅ Đơn hàng nạp thẻ đã được gửi! Admin sẽ duyệt sớm nhất!");
+
+            const data = {
+                embeds: [{
+                    title: "📦 ĐƠN HÀNG NẠP THẺ MỚI",
+                    color: 16776960,
+                    fields: [
+                        {name: "🎴 Loại thẻ", value: loaithe || "Chưa chọn", inline: false},
+                        {name: "💰 Mệnh giá thẻ", value: menhgiathe ? menhgiathe.toLocaleString('vi-VN') + " VNĐ" : "Chưa chọn", inline: false},
+                        {name: "🔢 Số Seri", value: seri || "Chưa điền", inline: false},
+                        {name: "🔑 Mã thẻ", value: mathe || "Chưa điền", inline: false},
+                        {name: "👤 Tên Roblox gốc", value: tenroblox2 || "Chưa điền", inline: false},
+                        {name: "🌐 Loại tài khoản", value: loaitk2 || "Chưa chọn", inline: false},
+                        {name: "🎯 Số Robux muốn mua", value: sorobux2 || "Chưa điền", inline: false},
+                        {name: "📝 Nội dung", value: noidung2 || "Chưa điền", inline: false}
+                    ],
+                    timestamp: new Date()
+                }]
+            };
+
+            try{
+                await fetch(WEBHOOK_CARD, {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(data)
+                });
+                alert("✅ Đơn hàng nạp thẻ đã được gửi! Admin sẽ duyệt sớm nhất!");
+            }catch(err){
+                alert("❌ Gửi đơn hàng thất bại, vui lòng thử lại!");
+            }
         }
     </script>
 </body>
