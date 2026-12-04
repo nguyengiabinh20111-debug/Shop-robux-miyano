@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>🛒 Shop Miyano🐬</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+        body{background:linear-gradient(135deg,#fff0e4,#ffe8d6,#ffe0c8);min-height:100vh;padding-bottom:85px}
+        .top-banner{padding:16px;display:flex;justify-content:center;align-items:center;flex-direction:column;position:relative}
+        .discord-icon{position:absolute;right:16px;top:20px;width:42px;height:42px;border-radius:50%;background:#5865F2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:22px;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,0.15)}
+        .avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;margin-bottom:12px;border:3px solid #ffb888;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+        .top-banner h1{color:#222;font-size:26px;font-weight:bold}
+        .container{padding:16px}
+        .title-blox{text-align:center;margin:25px 0}
+        .title-blox h2{font-size:36px;color:#ff9a66;font-weight:900;text-shadow:0 0 8px #ffb888}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+        .card{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.12)}
+        .card-img{height:160px;width:100%;object-fit:cover}
+        .card-body{padding:14px}
+        .card-title{color:#222;font-size:15px;font-weight:bold;margin-bottom:8px}
+        .sale-tag{display:inline-block;background:#ff7b47;color:#fff;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:bold}
+        .nav-bottom{position:fixed;bottom:0;left:0;width:100%;background:#fff8f0;display:flex;justify-content:space-evenly;padding:12px 0;border-top:1px solid #ffd2b0}
+        .nav-item{color:#555;text-align:center;font-size:14px;text-decoration:none;flex:1}
+        .nav-item.active{color:#ff9a66;font-weight:bold}
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        <a href="https://discord.gg/uqhEpzXy9q" target="_blank" class="discord-icon">💬</a>
+        <img src="avatar.png" class="avatar" alt="Avatar Shop Miyano">
+        <h1>Shop Miyano🐬</h1>
+    </div>
+
+    <div class="container">
+        <div class="title-blox">
+            <h2>ROBUX SHOP</h2>
+        </div>
+
+        <div class="grid">
+            <div class="card" onclick="window.location.href='chuyenkhoan.html'">
+                <img src="volien.png" class="card-img" alt="Robux Vô Liền">
+                <div class="card-body">
+                    <div class="card-title">Robux Vô Liền (Chuyển khoản)</div>
+                    <span class="sale-tag">Giá tốt nhất</span>
+                </div>
+            </div>
+            <div class="card" onclick="window.location.href='chuyenkhoan.html'">
+                <img src="120h.png" class="card-img" alt="Robux 120h">
+                <div class="card-body">
+                    <div class="card-title">Robux 120h (Chuyển khoản)</div>
+                    <span class="sale-tag">Nhiều Robux hơn</span>
+                </div>
+            </div>
+            <div class="card" onclick="window.location.href='napthe.html'">
+                <img src="volien.png" class="card-img" alt="Robux Vô Liền">
+                <div class="card-body">
+                    <div class="card-title">Robux Vô Liền (Nạp thẻ)</div>
+                    <span class="sale-tag">Dùng thẻ Viettel</span>
+                </div>
+            </div>
+            <div class="card" onclick="window.location.href='napthe.html'">
+                <img src="120h.png" class="card-img" alt="Robux 120h">
+                <div class="card-body">
+                    <div class="card-title">Robux 120h (Nạp thẻ)</div>
+                    <span class="sale-tag">Nhiều Robux hơn</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bottom">
+        <a href="#" class="nav-item active">🏠 Trang chủ</a>
+        <a href="#" class="nav-item">🔍 Tìm kiếm</a>
+    </div>
+</body>
+</html>
