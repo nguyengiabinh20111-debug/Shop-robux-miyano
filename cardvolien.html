@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>🎴 Robux Vô Liền | Nạp Thẻ</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+        body{background:linear-gradient(135deg,#fff0e4,#ffe8d6,#ffe0c8);min-height:100vh;padding:20px}
+        .container{max-width:420px;margin:0 auto}
+        .back-btn{display:inline-flex;align-items:center;color:#222;text-decoration:none;font-size:15px;margin-bottom:25px;padding:8px 12px;background:#fff8f0;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.12)}
+        h3{color:#222;margin-bottom:14px;font-size:19px;font-weight:bold}
+        .form-box{background:#fff;border-radius:22px;padding:24px;margin-bottom:20px;box-shadow:0 5px 18px rgba(0,0,0,0.15)}
+        input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:14px;font-size:16px}
+        button{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(90deg,#ffb888,#ff9a66);color:#fff;font-weight:bold;font-size:17px;cursor:pointer}
+        .luu-y{background:#fffcf0;border:1px solid #ffe89c;border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
+        .luu-y p{color:#333;font-size:14px;line-height:1.6;margin-bottom:8px}
+        .ketqua-tinh{background:#e7f9e7;border:1px solid #72d672;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#197b19;display:none}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="chonloai.html" class="back-btn">⬅️ Quay lại</a>
+        <div class="luu-y">
+            <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
+            <p>✅ <strong>Phí thẻ:</strong> Viettel 28% | Zing 20% | Garena 19%</p>
+            <p>✅ <strong>Giá:</strong> 10.000đ = 36 Robux</p>
+            <p>✅ <strong>Hãy chọn đúng mệnh giá tiền và ghi đúng số robux, nếu ghi sai hoặc gian lận sẽ mất thẻ, hãy đọc kĩ và thao tác đúng nhé, nếu bạn gian lận chúng tôi không chịu trách nhiệm!</strong></p>
+        </div>
+        <div class="form-box">
+            <h3>🎴 Thông tin thẻ</h3>
+            <select id="loaithe" onchange="tinhRobux()">
+                <option value="">Chọn loại thẻ</option>
+                <option value="viettel">Viettel (28% phí)</option>
+                <option value="zing">Zing (20% phí)</option>
+                <option value="garena">Garena (19% phí)</option>
+            </select>
+            <select id="menhgiathe" onchange="tinhRobux()">
+                <option value="">Chọn mệnh giá</option>
+                <option value="20000">20.000đ</option>
+                <option value="50000">50.000đ</option>
+                <option value="100000">100.000đ</option>
+                <option value="200000">200.000đ</option>
+                <option value="500000">500.000đ</option>
+            </select>
+            <input type="text" id="seri" placeholder="Số Seri thẻ">
+            <input type="text" id="mathe" placeholder="Mã thẻ">
+        </div>
+        <div class="form-box">
+            <h3>👤 Thông tin tài khoản</h3>
+            <select disabled>
+                <option>Robux Vô Liền</option>
+            </select>
+            <input type="text" id="tenroblox" placeholder="Tên Roblox gốc">
+            <select id="loaitk">
+                <option value="">Chọn loại tài khoản Roblox</option>
+                <option value="vng">Roblox VNG</option>
+                <option value="quocte">Roblox Quốc Tế</option>
+            </select>
+            <input type="number" id="sorobux" placeholder="Số Robux muốn mua" oninput="kiemTra()">
+            <div id="ketqua" class="ketqua-tinh"></div>
+            <input type="text" id="noidung" placeholder="Nội dung">
+            <button onclick="guiDonHang()">Gửi đơn hàng</button>
+        </div>
+    </div>
+    <script>
+        const WEBHOOK = "https://discord.com/api/webhooks/1577503205208752280/ztNQhx9Ynfmd4I16johhIpsQvfi0Y-VHil-FKyd1Mu2GINcWBSvw-4LXY1ocJ2-bcZA4";
+        let robuxToiDa = 0;
+        function tinhRobux(){
+            const loaithe = document.getElementById('loaithe').value;
+            const menhgia = parseInt(document.getElementById('menhgiathe').value);
+            const ketqua = document.getElementById('ketqua');
+            if(!loaithe || !menhgia){
+                ketqua.style.display = 'none';
+                return;
+            }
+            let phi = 0;
+            if(loaithe === 'viettel') phi = 0.28;
+            if(loaithe === 'zing') phi = 0.20;
+            if(loaithe === 'garena') phi = 0.19;
+            const tienconlai = menhgia * (1 - phi);
+            robuxToiDa = Math.floor(tienconlai / 10000 * 36);
+            ketqua.innerHTML = `✅ Số Robux tối đa: <strong>${robuxToiDa
+      
