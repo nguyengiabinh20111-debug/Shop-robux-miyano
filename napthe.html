@@ -29,13 +29,13 @@
         <div class="gia">
             <h3>💰 BẢNG GIÁ</h3>
             <p>✅ Vô liền: 10.000đ = 36 Robux</p>
-            <p>✅ 120h: 10.000đ = 63 Robux (đã trừ 30% thuế nền tảng)</p>
+            <p>✅ 120h: Sau khi trừ phí thẻ sẽ tiếp tục trừ thêm 30% thuế nền tảng Roblox</p>
         </div>
 
         <div class="luu-y">
             <h3>⚠️ LƯU Ý QUAN TRỌNG</h3>
             <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
-            <p>✅ <strong>Robux 120h:</strong> Bạn hãy tạo Gamepass để có thể mua Robux 120h, bạn sẽ chờ 5 ngày để nhận được Robux, đã trừ 30% thuế nền tảng!</p>
+            <p>✅ <strong>Robux 120h:</strong> Sau khi trừ phí thẻ, web sẽ tự động trừ thêm 30% thuế nền tảng Roblox!</p>
             <p>✅ <strong>Phí thẻ:</strong> Viettel 28% phí | Zing 20% phí | Garena 19% phí</p>
             <p>✅ <strong>Điền thông tin xong hãy chờ admin duyệt đơn sớm nhất, nếu quá lâu hãy liên hệ admin!</strong></p>
         </div>
@@ -81,7 +81,6 @@
     </div>
 
     <script>
-        // TỰ ĐỘNG TÍNH ROBUX
         function tinhRobux(){
             const loaithe = document.getElementById('loaithe').value;
             const menhgia = parseInt(document.getElementById('menhgiathe').value);
@@ -93,7 +92,7 @@
                 return;
             }
 
-            // BƯỚC 1: TRỪ PHÍ THẺ TRƯỚC
+            // BƯỚC 1: TRỪ PHÍ THẺ
             let phitram = 0;
             if(loaithe === 'viettel') phitram = 0.28;
             if(loaithe === 'zing') phitram = 0.20;
@@ -103,12 +102,12 @@
             // BƯỚC 2: TÍNH ROBUX
             let robuxnhan;
             if(loairobux === 'volien'){
-                // VÔ LIỀN: 10k = 36 robux, KHÔNG TRỪ THUẾ NỀN TẢNG
+                // VÔ LIỀN: KHÔNG TRỪ THUẾ ROBLOX
                 robuxnhan = Math.floor(tienconlai / 10000 * 36);
             }else if(loairobux === '120h'){
-                // 120H: SAU KHI TRỪ PHÍ THẺ, TIẾP TỤC TRỪ 30% THUẾ NỀN TẢNG
-                const tienSauThueNenTang = tienconlai * (1 - 0.30);
-                robuxnhan = Math.floor(tienSauThueNenTang / 10000 * 63);
+                // 120H: TRỪ THÊM 30% THUẾ ROBLOX
+                const tienSauThue = tienconlai * (1 - 0.30);
+                robuxnhan = Math.floor(tienSauThue / 10000 * 63);
             }
 
             ketqua.innerHTML = `✅ Số Robux bạn nhận được: <strong>${robuxnhan}</strong> Robux`;
