@@ -56,11 +56,6 @@
                 <option value="200000">200.000đ</option>
                 <option value="500000">500.000đ</option>
             </select>
-            <select id="loairobux" onchange="capNhatLoaiTaiKhoanThe(); tinhRobux();">
-                <option value="">Chọn loại Robux</option>
-                <option value="volien">Robux Vô Liền</option>
-                <option value="120h">Robux 120h</option>
-            </select>
             <div id="ketqua" class="ketqua-tinh"></div>
             <input type="text" id="seri" placeholder="Số Seri thẻ">
             <input type="text" id="mathe" placeholder="Mã thẻ">
@@ -81,26 +76,12 @@
     </div>
 
     <script>
-        function capNhatLoaiTaiKhoanThe(){
-            const loaiRobux = document.getElementById('loairobux').value;
-            const loaiTK = document.getElementById('loaitk2');
-            loaiTK.innerHTML = '';
-            if(loaiRobux === 'volien'){
-                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="quocte">Roblox Quốc Tế</option>`;
-            }else if(loaiRobux === '120h'){
-                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="vng">Roblox VNG</option>`;
-            }else{
-                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="vng">Roblox VNG</option><option value="quocte">Roblox Quốc Tế</option>`;
-            }
-        }
-
         function tinhRobux(){
             const loaithe = document.getElementById('loaithe').value;
             const menhgia = parseInt(document.getElementById('menhgiathe').value);
-            const loairobux = document.getElementById('loairobux').value;
             const ketqua = document.getElementById('ketqua');
 
-            if(!loaithe || !menhgia || !loairobux){
+            if(!loaithe || !menhgia){
                 ketqua.style.display = 'none';
                 return;
             }
@@ -111,13 +92,7 @@
             if(loaithe === 'garena') phitram = 0.19;
             const tienconlai = menhgia * (1 - phitram);
 
-            let robuxnhan;
-            if(loairobux === 'volien'){
-                robuxnhan = Math.floor(tienconlai / 10000 * 36);
-            }else if(loairobux === '120h'){
-                const tienSauThue = tienconlai * (1 - 0.30);
-                robuxnhan = Math.floor(tienSauThue / 10000 * 63);
-            }
+            const robuxnhan = Math.floor(tienconlai / 10000 * 36);
 
             ketqua.innerHTML = `✅ Số Robux bạn nhận được: <strong>${robuxnhan}</strong> Robux`;
             ketqua.style.display = 'block';
@@ -126,7 +101,6 @@
         function guiDonHangThe(){
             const loaithe = document.getElementById('loaithe').value;
             const menhgiathe = document.getElementById('menhgiathe').value;
-            const loairobux = document.getElementById('loairobux').value;
             const seri = document.getElementById('seri').value;
             const mathe = document.getElementById('mathe').value;
             const tenroblox2 = document.getElementById('tenroblox2').value;
