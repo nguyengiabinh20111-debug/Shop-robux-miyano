@@ -42,13 +42,13 @@
 
         <div class="form-box">
             <h3>🎴 Thông tin thẻ</h3>
-            <select id="loaithe" onchange="tinhRobux()">
+            <select id="loaithe">
                 <option value="">Chọn loại thẻ</option>
                 <option value="viettel">Thẻ Viettel (28% phí)</option>
                 <option value="zing">Thẻ Zing (20% phí)</option>
                 <option value="garena">Thẻ Garena (19% phí)</option>
             </select>
-            <select id="menhgiathe" onchange="tinhRobux()">
+            <select id="menhgiathe">
                 <option value="">Chọn mệnh giá</option>
                 <option value="20000">20.000đ</option>
                 <option value="50000">50.000đ</option>
@@ -56,7 +56,6 @@
                 <option value="200000">200.000đ</option>
                 <option value="500000">500.000đ</option>
             </select>
-            <div id="ketqua" class="ketqua-tinh"></div>
             <input type="text" id="seri" placeholder="Số Seri thẻ">
             <input type="text" id="mathe" placeholder="Mã thẻ">
         </div>
@@ -70,6 +69,7 @@
                 <option value="quocte">Roblox Quốc Tế</option>
             </select>
             <input type="number" id="sorobux2" placeholder="Số Robux muốn mua" oninput="tinhRobux()">
+            <div id="ketqua" class="ketqua-tinh"></div>
             <input type="text" id="noidung2" placeholder="Nội dung">
             <button onclick="guiDonHangThe()">Gửi đơn hàng</button>
         </div>
