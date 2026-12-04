@@ -16,11 +16,12 @@
         .luu-y{background:#fffcf0;border:1px solid #ffe89c;border-radius:18px;padding:18px;margin-bottom:20px;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
         .luu-y p{color:#333;font-size:14px;line-height:1.6;margin-bottom:8px}
         .ketqua-tinh{background:#e7f9e7;border:1px solid #72d672;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#197b19;display:none}
+        .canhbao-cao{background:#ffe7e7;border:1px solid #ff6b6b;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#c0392b;display:none}
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="chonloai.html" class="back-btn">⬅️ Quay lại</a>
+        <a href="index.html" class="back-btn">⬅️ Quay lại</a>
         <div class="luu-y">
             <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
             <p>✅ <strong>Phí thẻ:</strong> Viettel 28% | Zing 20% | Garena 19%</p>
@@ -57,8 +58,9 @@
                 <option value="vng">Roblox VNG</option>
                 <option value="quocte">Roblox Quốc Tế</option>
             </select>
-            <input type="number" id="sorobux" placeholder="Số Robux muốn mua" oninput="kiemTra()">
             <div id="ketqua" class="ketqua-tinh"></div>
+            <input type="number" id="sorobux" placeholder="Số Robux muốn mua" oninput="kiemTra()">
+            <div id="canhbaoCao" class="canhbao-cao"></div>
             <input type="text" id="noidung" placeholder="Nội dung">
             <button onclick="guiDonHang()">Gửi đơn hàng</button>
         </div>
@@ -80,5 +82,40 @@
             if(loaithe === 'garena') phi = 0.19;
             const tienconlai = menhgia * (1 - phi);
             robuxToiDa = Math.floor(tienconlai / 10000 * 36);
-            ketqua.innerHTML = `✅ Số Robux tối đa: <strong>${robuxToiDa
-      
+            ketqua.innerHTML = `✅ Số Robux tối đa: <strong>${robuxToiDa}</strong> Robux`;
+            ketqua.style.display = 'block';
+        }
+        function kiemTra(){
+            const sorobux = parseInt(document.getElementById('sorobux').value);
+            const canhbaoCao = document.getElementById('canhbaoCao');
+            if(isNaN(sorobux) || sorobux <= 0){
+                canhbaoCao.style.display = 'none';
+                return;
+            }
+            if(sorobux > robuxToiDa){
+                canhbaoCao.innerHTML = `❌ Số Robux bạn muốn mua lớn hơn số Robux tối đa có thể nhận được!`;
+                canhbaoCao.style.display = 'block';
+            }else{
+                canhbaoCao.style.display = 'none';
+            }
+        }
+        async function guiDonHang(){
+            const tenroblox = document.getElementById('tenroblox').value;
+            const loaitk = document.getElementById('loaitk').value;
+            const sorobux = document.getElementById('sorobux').value;
+            const seri = document.getElementById('seri').value;
+            const mathe = document.getElementById('mathe').value;
+            const loaithe = document.getElementById('loaithe').value;
+            const menhgiathe = document.getElementById('menhgiathe').value;
+            const noidung = document.getElementById('noidung').value;
+            const canhbaoCao = document.getElementById('canhbaoCao');
+            if(canhbaoCao.style.display === 'block'){
+                alert("❌ Số Robux bạn muốn mua lớn hơn số Robux tối đa! Vui lòng kiểm tra lại!");
+                return;
+            }
+            const data = {embeds:[{title:"🎴 ĐƠN HÀNG ROBUX VÔ LIỀN (NẠP THẺ)",color:16776960,fields:[{name:"🎴 Loại thẻ",value:loaithe || "Chưa chọn",inline:false},{name:"💰 Mệnh giá",value:menhgiathe ? Number(menhgiathe).toLocaleString('vi-VN') + " VNĐ" : "Chưa chọn",inline:false},{name:"🔢 Seri",value:seri || "Chưa điền",inline:false},{name:"🔑 Mã thẻ",value:mathe || "Chưa điền",inline:false},{name:"👤 Tên Roblox gốc",value:tenroblox || "Chưa điền",inline:false},{name:"🌐 Loại tài khoản",value:loaitk || "Chưa chọn",inline:false},{name:"🎯 Số Robux",value:sorobux || "Chưa điền",inline:false},{name:"📝 Nội dung",value:noidung || "Chưa điền",inline:false}],timestamp:new Date()}]};
+            try{await fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});alert("✅ Đơn hàng đã được gửi!");}catch(err){alert("❌ Gửi đơn hàng thất bại!");}
+        }
+    </script>
+</body>
+</html>
