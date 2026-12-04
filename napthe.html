@@ -20,7 +20,8 @@
         .gia h3{color:#c46210;margin-bottom:8px;font-size:17px}
         .gia p{color:#222;font-weight:bold;font-size:16px}
         .ketqua-tinh{background:#e7f9e7;border:1px solid #72d672;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#197b19;display:none}
-        .canhbao{background:#ffe7e7;border:1px solid #ff6b6b;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#c0392b;display:none}
+        .canhbao-cao{background:#ffe7e7;border:1px solid #ff6b6b;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#c0392b;display:none}
+        .canhbao-thap{background:#fff8cc;border:1px solid #f0c808;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#b47900;display:none}
     </style>
 </head>
 <body>
@@ -38,6 +39,7 @@
             <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
             <p>✅ <strong>Robux 120h:</strong> Khách phải tự tạo Gamepass, tự đặt giá, Roblox sẽ tự trừ 30% thuế nền tảng. Sau khi trừ phí thẻ, web sẽ tự động trừ thêm 30% thuế nền tảng Roblox!</p>
             <p>✅ <strong>Phí thẻ:</strong> Viettel 28% phí | Zing 20% phí | Garena 19% phí</p>
+            <p>✅ <strong>Nếu bạn mua ít hơn giá trị tối đa, số tiền còn dư sẽ KHÔNG được hoàn lại!</strong></p>
             <p>✅ <strong>Điền thông tin xong hãy chờ admin duyệt đơn sớm nhất, nếu quá lâu hãy liên hệ admin!</strong></p>
         </div>
 
@@ -71,7 +73,8 @@
             </select>
             <input type="number" id="sorobux2" placeholder="Số Robux muốn mua" oninput="tinhRobux()">
             <div id="ketqua" class="ketqua-tinh"></div>
-            <div id="canhbao" class="canhbao"></div>
+            <div id="canhbaoCao" class="canhbao-cao"></div>
+            <div id="canhbaoThap" class="canhbao-thap"></div>
             <input type="text" id="noidung2" placeholder="Nội dung">
             <button onclick="guiDonHangThe()">Gửi đơn hàng</button>
         </div>
@@ -86,11 +89,13 @@
             const menhgia = parseInt(document.getElementById('menhgiathe').value);
             const robuxKhachMuon = parseInt(document.getElementById('sorobux2').value);
             const ketqua = document.getElementById('ketqua');
-            const canhbao = document.getElementById('canhbao');
+            const canhbaoCao = document.getElementById('canhbaoCao');
+            const canhbaoThap = document.getElementById('canhbaoThap');
 
             if(!loaithe || !menhgia || !robuxKhachMuon){
                 ketqua.style.display = 'none';
-                canhbao.style.display = 'none';
+                canhbaoCao.style.display = 'none';
+                canhbaoThap.style.display = 'none';
                 return;
             }
 
@@ -102,12 +107,19 @@
 
             robuxToiDa = Math.floor(tienconlai / 10000 * 36);
 
-            if(robuxKhachMuon !== robuxToiDa){
+            if(robuxKhachMuon > robuxToiDa){
                 ketqua.style.display = 'none';
-                canhbao.innerHTML = `❌ <strong>BẠN PHẢI NHẬP ĐÚNG: ${robuxToiDa} ROBUX</strong><br>Không được nhập lớn hơn hay nhỏ hơn giá trị này!`;
-                canhbao.style.display = 'block';
+                canhbaoThap.style.display = 'none';
+                canhbaoCao.innerHTML = `❌ Số Robux bạn muốn mua <strong>lớn hơn</strong> số Robux tối đa có thể nhận được (${robuxToiDa} Robux). VUI LÒNG CHỌN THẺ CÓ MỆNH GIÁ LỚN HƠN!`;
+                canhbaoCao.style.display = 'block';
+            }else if(robuxKhachMuon < robuxToiDa){
+                ketqua.style.display = 'none';
+                canhbaoCao.style.display = 'none';
+                canhbaoThap.innerHTML = `⚠️ Bạn đang mua <strong>${robuxKhachMuon} Robux</strong> trong khi thẻ này có thể nhận tối đa <strong>${robuxToiDa} Robux</strong>. <strong>Số tiền còn dư sẽ KHÔNG được hoàn lại!</strong>`;
+                canhbaoThap.style.display = 'block';
             }else{
-                canhbao.style.display = 'none';
+                canhbaoCao.style.display = 'none';
+                canhbaoThap.style.display = 'none';
                 ketqua.innerHTML = `✅ Số Robux bạn nhận được: <strong>${robuxKhachMuon}</strong> Robux`;
                 ketqua.style.display = 'block';
             }
@@ -122,10 +134,10 @@
             const loaitk2 = document.getElementById('loaitk2').value;
             const sorobux2 = parseInt(document.getElementById('sorobux2').value);
             const noidung2 = document.getElementById('noidung2').value;
-            const canhbao = document.getElementById('canhbao');
+            const canhbaoCao = document.getElementById('canhbaoCao');
 
-            if(canhbao.style.display === 'block'){
-                alert("❌ VUI LÒNG NHẬP ĐÚNG GIÁ TRỊ ROBUX ĐƯỢC GHI TRÊN MÀN HÌNH RỒI MỚI GỬI ĐƠN HÀNG!");
+            if(canhbaoCao.style.display === 'block'){
+                alert("❌ BẠN ĐANG NHẬP LỚN HƠN SỐ ROBUX TỐI ĐA! VUI LÒNG CHỌN THẺ CÓ MỆNH GIÁ LỚN HƠN HOẶC NHẬP SỐ ROBUX NHỎ HƠN!");
                 return;
             }
 
