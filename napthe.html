@@ -102,9 +102,9 @@
 
             robuxToiDa = Math.floor(tienconlai / 10000 * 36);
 
-            if(robuxKhachMuon > robuxToiDa){
+            if(robuxKhachMuon !== robuxToiDa){
                 ketqua.style.display = 'none';
-                canhbao.innerHTML = `❌ Số Robux bạn muốn mua <strong>lớn hơn</strong> số Robux tối đa có thể nhận được (${robuxToiDa} Robux)`;
+                canhbao.innerHTML = `❌ <strong>BẠN PHẢI NHẬP ĐÚNG: ${robuxToiDa} ROBUX</strong><br>Không được nhập lớn hơn hay nhỏ hơn giá trị này!`;
                 canhbao.style.display = 'block';
             }else{
                 canhbao.style.display = 'none';
@@ -125,7 +125,7 @@
             const canhbao = document.getElementById('canhbao');
 
             if(canhbao.style.display === 'block'){
-                alert("❌ Bạn đang nhập số Robux lớn hơn số lượng có thể nhận được, vui lòng kiểm tra lại!");
+                alert("❌ VUI LÒNG NHẬP ĐÚNG GIÁ TRỊ ROBUX ĐƯỢC GHI TRÊN MÀN HÌNH RỒI MỚI GỬI ĐƠN HÀNG!");
                 return;
             }
 
