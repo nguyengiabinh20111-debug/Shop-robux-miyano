@@ -35,7 +35,7 @@
         <div class="luu-y">
             <h3>⚠️ LƯU Ý QUAN TRỌNG</h3>
             <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
-            <p>✅ <strong>Robux 120h:</strong> Sau khi trừ phí thẻ, web sẽ tự động trừ thêm 30% thuế nền tảng Roblox!</p>
+            <p>✅ <strong>Robux 120h:</strong> Khách phải tự tạo Gamepass, tự đặt giá, Roblox sẽ tự trừ 30% thuế nền tảng. Sau khi trừ phí thẻ, web sẽ tự động trừ thêm 30% thuế nền tảng Roblox!</p>
             <p>✅ <strong>Phí thẻ:</strong> Viettel 28% phí | Zing 20% phí | Garena 19% phí</p>
             <p>✅ <strong>Điền thông tin xong hãy chờ admin duyệt đơn sớm nhất, nếu quá lâu hãy liên hệ admin!</strong></p>
         </div>
@@ -69,7 +69,7 @@
                 <option value="vng">Roblox VNG</option>
                 <option value="quocte">Roblox Quốc Tế</option>
             </select>
-            <input type="text" id="sorobux2" placeholder="Số Robux muốn mua">
+            <input type="number" id="sorobux2" placeholder="Số Robux muốn mua" oninput="tinhRobux()">
             <input type="text" id="noidung2" placeholder="Nội dung">
             <button onclick="guiDonHangThe()">Gửi đơn hàng</button>
         </div>
@@ -79,9 +79,10 @@
         function tinhRobux(){
             const loaithe = document.getElementById('loaithe').value;
             const menhgia = parseInt(document.getElementById('menhgiathe').value);
+            const robuxKhachMuon = parseInt(document.getElementById('sorobux2').value);
             const ketqua = document.getElementById('ketqua');
 
-            if(!loaithe || !menhgia){
+            if(!loaithe || !menhgia || !robuxKhachMuon){
                 ketqua.style.display = 'none';
                 return;
             }
@@ -107,7 +108,7 @@
             const loaitk2 = document.getElementById('loaitk2').value;
             const sorobux2 = document.getElementById('sorobux2').value;
             const noidung2 = document.getElementById('noidung2').value;
-            alert("✅ Đơn hàng nạp thẻ đã được gửi! Admin sẽ duyệt sớm nhất có thể!");
+            alert("✅ Đơn hàng nạp thẻ đã được gửi! Admin sẽ duyệt sớm nhất!");
         }
     </script>
 </body>
