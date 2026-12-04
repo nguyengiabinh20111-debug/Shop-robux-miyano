@@ -20,6 +20,7 @@
         .gia h3{color:#c46210;margin-bottom:8px;font-size:17px}
         .gia p{color:#222;font-weight:bold;font-size:16px}
         .ketqua-tinh{background:#e7f9e7;border:1px solid #72d672;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#197b19;display:none}
+        .canhbao{background:#ffe7e7;border:1px solid #ff6b6b;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#c0392b;display:none}
     </style>
 </head>
 <body>
@@ -70,6 +71,7 @@
             </select>
             <input type="number" id="sorobux2" placeholder="Số Robux muốn mua" oninput="tinhRobux()">
             <div id="ketqua" class="ketqua-tinh"></div>
+            <div id="canhbao" class="canhbao"></div>
             <input type="text" id="noidung2" placeholder="Nội dung">
             <button onclick="guiDonHangThe()">Gửi đơn hàng</button>
         </div>
@@ -77,15 +79,18 @@
 
     <script>
         const WEBHOOK_CARD = "https://discord.com/api/webhooks/1577503205208752280/ztNQhx9Ynfmd4I16johhIpsQvfi0Y-VHil-FKyd1Mu2GINcWBSvw-4LXY1ocJ2-bcZA4";
+        let robuxToiDa = 0;
 
         function tinhRobux(){
             const loaithe = document.getElementById('loaithe').value;
             const menhgia = parseInt(document.getElementById('menhgiathe').value);
             const robuxKhachMuon = parseInt(document.getElementById('sorobux2').value);
             const ketqua = document.getElementById('ketqua');
+            const canhbao = document.getElementById('canhbao');
 
             if(!loaithe || !menhgia || !robuxKhachMuon){
                 ketqua.style.display = 'none';
+                canhbao.style.display = 'none';
                 return;
             }
 
@@ -95,10 +100,17 @@
             if(loaithe === 'garena') phitram = 0.19;
             const tienconlai = menhgia * (1 - phitram);
 
-            const robuxnhan = Math.floor(tienconlai / 10000 * 36);
+            robuxToiDa = Math.floor(tienconlai / 10000 * 36);
 
-            ketqua.innerHTML = `✅ Số Robux bạn nhận được: <strong>${robuxnhan}</strong> Robux`;
-            ketqua.style.display = 'block';
+            if(robuxKhachMuon > robuxToiDa){
+                ketqua.style.display = 'none';
+                canhbao.innerHTML = `❌ Số Robux bạn muốn mua <strong>lớn hơn</strong> số Robux tối đa có thể nhận được (${robuxToiDa} Robux)`;
+                canhbao.style.display = 'block';
+            }else{
+                canhbao.style.display = 'none';
+                ketqua.innerHTML = `✅ Số Robux bạn nhận được: <strong>${robuxKhachMuon}</strong> Robux`;
+                ketqua.style.display = 'block';
+            }
         }
 
         async function guiDonHangThe(){
@@ -108,8 +120,14 @@
             const mathe = document.getElementById('mathe').value;
             const tenroblox2 = document.getElementById('tenroblox2').value;
             const loaitk2 = document.getElementById('loaitk2').value;
-            const sorobux2 = document.getElementById('sorobux2').value;
+            const sorobux2 = parseInt(document.getElementById('sorobux2').value);
             const noidung2 = document.getElementById('noidung2').value;
+            const canhbao = document.getElementById('canhbao');
+
+            if(canhbao.style.display === 'block'){
+                alert("❌ Bạn đang nhập số Robux lớn hơn số lượng có thể nhận được, vui lòng kiểm tra lại!");
+                return;
+            }
 
             const data = {
                 embeds: [{
