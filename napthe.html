@@ -36,7 +36,7 @@
             <h3>⚠️ LƯU Ý QUAN TRỌNG</h3>
             <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
             <p>✅ <strong>Robux 120h:</strong> Bạn hãy tạo Gamepass để có thể mua Robux 120h, bạn sẽ chờ 5 ngày để nhận được Robux. Robux 120h chưa tính thuế nền tảng!</p>
-            <p>✅ <strong>Phí thẻ:</strong> Viettel 30% phí | Garena 20% phí</p>
+            <p>✅ <strong>Phí thẻ:</strong> Viettel 28% phí | Zing 20% phí | Garena 19% phí</p>
             <p>✅ <strong>Điền thông tin xong hãy chờ admin duyệt đơn sớm nhất, nếu quá lâu hãy liên hệ admin!</strong></p>
         </div>
 
@@ -44,9 +44,9 @@
             <h3>🎴 Thông tin thẻ</h3>
             <select id="loaithe" onchange="tinhRobux()">
                 <option value="">Chọn loại thẻ</option>
-                <option value="viettel">Thẻ Viettel (30% phí)</option>
-                <option value="zing">Thẻ Zing</option>
-                <option value="garena">Thẻ Garena (20% phí)</option>
+                <option value="viettel">Thẻ Viettel (28% phí)</option>
+                <option value="zing">Thẻ Zing (20% phí)</option>
+                <option value="garena">Thẻ Garena (19% phí)</option>
             </select>
             <select id="menhgiathe" onchange="tinhRobux()">
                 <option value="">Chọn mệnh giá</option>
@@ -89,8 +89,9 @@
             }
 
             let phitram = 0;
-            if(loaithe === 'viettel') phitram = 0.30;
-            if(loaithe === 'garena') phitram = 0.20;
+            if(loaithe === 'viettel') phitram = 0.28;
+            if(loaithe === 'zing') phitram = 0.20;
+            if(loaithe === 'garena') phitram = 0.19;
 
             const tienconlai = menhgia * (1 - phitram);
             const robuxnhan = Math.floor(tienconlai * tygia);
