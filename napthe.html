@@ -56,7 +56,7 @@
                 <option value="200000">200.000đ</option>
                 <option value="500000">500.000đ</option>
             </select>
-            <select id="loairobux" onchange="tinhRobux()">
+            <select id="loairobux" onchange="capNhatLoaiTaiKhoanThe(); tinhRobux();">
                 <option value="">Chọn loại Robux</option>
                 <option value="volien">Robux Vô Liền</option>
                 <option value="120h">Robux 120h</option>
@@ -81,6 +81,19 @@
     </div>
 
     <script>
+        function capNhatLoaiTaiKhoanThe(){
+            const loaiRobux = document.getElementById('loairobux').value;
+            const loaiTK = document.getElementById('loaitk2');
+            loaiTK.innerHTML = '';
+            if(loaiRobux === 'volien'){
+                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="quocte">Roblox Quốc Tế</option>`;
+            }else if(loaiRobux === '120h'){
+                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="vng">Roblox VNG</option>`;
+            }else{
+                loaiTK.innerHTML = `<option value="">Chọn loại tài khoản Roblox</option><option value="vng">Roblox VNG</option><option value="quocte">Roblox Quốc Tế</option>`;
+            }
+        }
+
         function tinhRobux(){
             const loaithe = document.getElementById('loaithe').value;
             const menhgia = parseInt(document.getElementById('menhgiathe').value);
@@ -92,20 +105,16 @@
                 return;
             }
 
-            // BƯỚC 1: TRỪ PHÍ THẺ
             let phitram = 0;
             if(loaithe === 'viettel') phitram = 0.28;
             if(loaithe === 'zing') phitram = 0.20;
             if(loaithe === 'garena') phitram = 0.19;
             const tienconlai = menhgia * (1 - phitram);
 
-            // BƯỚC 2: TÍNH ROBUX
             let robuxnhan;
             if(loairobux === 'volien'){
-                // VÔ LIỀN: KHÔNG TRỪ THUẾ ROBLOX
                 robuxnhan = Math.floor(tienconlai / 10000 * 36);
             }else if(loairobux === '120h'){
-                // 120H: TRỪ THÊM 30% THUẾ ROBLOX
                 const tienSauThue = tienconlai * (1 - 0.30);
                 robuxnhan = Math.floor(tienSauThue / 10000 * 63);
             }
