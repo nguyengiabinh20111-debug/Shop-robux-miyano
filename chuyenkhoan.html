@@ -32,13 +32,13 @@
         <div class="gia">
             <h3>💰 BẢNG GIÁ</h3>
             <p>✅ Vô liền: 10.000đ = 36 Robux</p>
-            <p>✅ 120h: 10.000đ = 63 Robux</p>
+            <p>✅ 120h: Khách nhập số Robux mong muốn, web sẽ tự trừ 30% thuế nền tảng Roblox</p>
         </div>
 
         <div class="luu-y">
             <h3>⚠️ LƯU Ý QUAN TRỌNG</h3>
             <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
-            <p>✅ <strong>Robux 120h:</strong> Bạn hãy tạo Gamepass để có thể mua Robux 120h, bạn sẽ chờ 5 ngày để nhận được Robux. Robux 120h chưa tính thuế nền tảng!</p>
+            <p>✅ <strong>Robux 120h:</strong> Bạn hãy tạo Gamepass để có thể mua Robux 120h, web sẽ tự động trừ 30% thuế nền tảng Roblox. <strong>Vui lòng gửi đúng 100% số tiền phía trên!</strong></p>
             <p>✅ <strong>Điền thông tin xong hãy chờ admin duyệt đơn sớm nhất, nếu quá lâu hãy liên hệ admin!</strong></p>
         </div>
 
@@ -52,10 +52,10 @@
         <div class="form-box">
             <h2 style="margin-bottom:18px">Điền thông tin đơn hàng</h2>
             <input type="text" id="tenroblox" placeholder="Tên Roblox gốc">
-            <select id="loaitk">
-                <option value="">Chọn loại tài khoản Roblox</option>
-                <option value="vng">Roblox VNG</option>
-                <option value="quocte">Roblox Quốc Tế</option>
+            <select id="loairobux" onchange="tinhTien()">
+                <option value="">Chọn loại Robux</option>
+                <option value="volien">Robux Vô Liền</option>
+                <option value="120h">Robux 120h</option>
             </select>
             <input type="number" id="sorobux" placeholder="Số Robux muốn mua" oninput="tinhTien()">
             <div id="ketquaTien" class="tinh-tien"></div>
@@ -65,25 +65,34 @@
     </div>
 
     <script>
-        // TỰ ĐỘNG TÍNH TIỀN KHI NHẬP SỐ ROBUX
+        // TỰ ĐỘNG TÍNH TIỀN
         function tinhTien(){
-            const robux = parseInt(document.getElementById('sorobux').value);
+            const robuxKhachMuon = parseInt(document.getElementById('sorobux').value);
+            const loai = document.getElementById('loairobux').value;
             const ketqua = document.getElementById('ketquaTien');
-            // 36 robux = 10.000đ
-            const tien = Math.ceil(robux / 36 * 10000);
 
-            if(!robux || robux <= 0){
+            if(!robuxKhachMuon || robuxKhachMuon <= 0 || !loai){
                 ketqua.style.display = 'none';
                 return;
             }
 
-            ketqua.innerHTML = `💵 Số tiền cần chuyển: <strong>${tien.toLocaleString('vi-VN')} VNĐ</strong>`;
+            let tien;
+            if(loai === 'volien'){
+                // VÔ LIỀN: 36 robux = 10k, KHÔNG TRỪ THUẾ
+                tien = Math.ceil(robuxKhachMuon / 36 * 10000);
+            }else if(loai === '120h'){
+                // 120H: Tự trừ 30% thuế nền tảng Roblox
+                const robuxCanTao = Math.ceil(robuxKhachMuon / (1 - 0.30));
+                tien = Math.ceil(robuxCanTao / 36 * 10000);
+            }
+
+            ketqua.innerHTML = `💵 Số tiền cần chuyển: <strong>${tien.toLocaleString('vi-VN')} VNĐ</strong><br><small>Vui lòng gửi đúng 100% số tiền phía trên!</small>`;
             ketqua.style.display = 'block';
         }
 
         function guiDonHang(){
             const tenroblox = document.getElementById('tenroblox').value;
-            const loaitk = document.getElementById('loaitk').value;
+            const loairobux = document.getElementById('loairobux').value;
             const sorobux = document.getElementById('sorobux').value;
             const noidung = document.getElementById('noidung').value;
             alert("✅ Đơn hàng chuyển khoản đã được gửi! Admin sẽ duyệt sớm nhất có thể!");
