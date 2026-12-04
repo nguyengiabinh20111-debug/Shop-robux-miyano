@@ -13,7 +13,7 @@
         .title-blox{text-align:center;margin:25px 0}
         .title-blox h2{font-size:36px;color:#4fb8ff;font-weight:900;text-shadow:0 0 8px #0055aa}
         .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-        .card{background:#1b2340;border-radius:16px;overflow:hidden}
+        .card{background:#1b2340;border-radius:16px;overflow:hidden;cursor:pointer}
         .card-img{height:160px;width:100%;object-fit:cover}
         .card-body{padding:14px}
         .card-title{color:#fff;font-size:15px;font-weight:bold;margin-bottom:8px}
@@ -36,7 +36,7 @@
 
         <div class="grid">
             <!-- Thẻ 1 -->
-            <div class="card">
+            <div class="card" onclick="window.location.href='thanhtoan.html?goi=ck-volien'">
                 <img src="volien.png" class="card-img" alt="Robux Vô Liền">
                 <div class="card-body">
                     <div class="card-title">Robux Vô Liền (Chuyển khoản)</div>
@@ -44,7 +44,7 @@
                 </div>
             </div>
             <!-- Thẻ 2 -->
-            <div class="card">
+            <div class="card" onclick="window.location.href='thanhtoan.html?goi=ck-120h'">
                 <img src="120h.png" class="card-img" alt="Robux 120h">
                 <div class="card-body">
                     <div class="card-title">Robux 120h (Chuyển khoản)</div>
@@ -52,7 +52,7 @@
                 </div>
             </div>
             <!-- Thẻ 3 -->
-            <div class="card">
+            <div class="card" onclick="window.location.href='thanhtoan.html?goi=card&type=volien'">
                 <img src="volien.png" class="card-img" alt="Robux Vô Liền">
                 <div class="card-body">
                     <div class="card-title">Robux Vô Liền (Nạp thẻ)</div>
@@ -60,7 +60,7 @@
                 </div>
             </div>
             <!-- Thẻ 4 -->
-            <div class="card">
+            <div class="card" onclick="window.location.href='thanhtoan.html?goi=card&type=120h'">
                 <img src="120h.png" class="card-img" alt="Robux 120h">
                 <div class="card-body">
                     <div class="card-title">Robux 120h (Nạp thẻ)</div>
