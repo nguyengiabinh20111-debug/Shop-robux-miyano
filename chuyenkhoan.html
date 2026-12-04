@@ -22,6 +22,7 @@
         .gia{background:#fff8f0;border:1px solid #ffd2b0;border-radius:18px;padding:16px;margin-bottom:20px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,0.1)}
         .gia h3{color:#c46210;margin-bottom:8px;font-size:17px}
         .gia p{color:#222;font-weight:bold;font-size:16px}
+        .tinh-tien{background:#e7f9e7;border:1px solid #72d672;border-radius:14px;padding:12px;margin-bottom:14px;text-align:center;font-weight:bold;color:#197b19;display:none}
     </style>
 </head>
 <body>
@@ -56,13 +57,30 @@
                 <option value="vng">Roblox VNG</option>
                 <option value="quocte">Roblox Quốc Tế</option>
             </select>
-            <input type="text" id="sorobux" placeholder="Số Robux muốn mua">
+            <input type="number" id="sorobux" placeholder="Số Robux muốn mua" oninput="tinhTien()">
+            <div id="ketquaTien" class="tinh-tien"></div>
             <input type="text" id="noidung" placeholder="Nội dung chuyển khoản">
             <button onclick="guiDonHang()">Gửi đơn hàng</button>
         </div>
     </div>
 
     <script>
+        // TỰ ĐỘNG TÍNH TIỀN KHI NHẬP SỐ ROBUX
+        function tinhTien(){
+            const robux = parseInt(document.getElementById('sorobux').value);
+            const ketqua = document.getElementById('ketquaTien');
+            // 36 robux = 10.000đ
+            const tien = Math.ceil(robux / 36 * 10000);
+
+            if(!robux || robux <= 0){
+                ketqua.style.display = 'none';
+                return;
+            }
+
+            ketqua.innerHTML = `💵 Số tiền cần chuyển: <strong>${tien.toLocaleString('vi-VN')} VNĐ</strong>`;
+            ketqua.style.display = 'block';
+        }
+
         function guiDonHang(){
             const tenroblox = document.getElementById('tenroblox').value;
             const loaitk = document.getElementById('loaitk').value;
