@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>💳 Robux Vô Liền | Chuyển Khoản</title>
+    <title>💳 Robux 120h | Chuyển Khoản</title>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
         body{background:linear-gradient(135deg,#fff0e4,#ffe8d6,#ffe0c8);min-height:100vh;padding:20px}
@@ -29,14 +29,14 @@
             <img src="qrcode.png" alt="Mã QR">
         </div>
         <div class="luu-y">
-            <p>✅ <strong>Robux Vô Liền:</strong> Tài khoản Roblox phải xác minh độ tuổi trên 16+. Nếu không xác minh sẽ không nhận được Robux, tiền cũng sẽ không được hoàn trả!</p>
-            <p>✅ <strong>Giá:</strong> 10.000đ = 38 Robux</p>
+            <p>✅ <strong>Robux 120h:</strong> Khách phải tự tạo Gamepass, tự đặt giá, Roblox sẽ tự trừ 30% thuế nền tảng!</p>
+            <p>✅ <strong>Giá:</strong> 10.000đ = 66 Robux</p>
             <p>✅ <strong>Hãy chọn đúng mệnh giá tiền và ghi đúng số robux, nếu ghi sai hoặc gian lận sẽ mất thẻ, hãy đọc kĩ và thao tác đúng nhé, nếu bạn gian lận chúng tôi không chịu trách nhiệm!</strong></p>
         </div>
         <div class="form-box">
             <h3>👤 Thông tin đơn hàng</h3>
             <select disabled>
-                <option>Robux Vô Liền</option>
+                <option>Robux 120h</option>
             </select>
             <input type="text" id="tenroblox" placeholder="Tên Roblox gốc">
             <select id="loaitk">
@@ -60,7 +60,7 @@
                 ketqua.style.display = 'none';
                 return;
             }
-            const sotien = Math.ceil(robux / 38 * 10000);
+            const sotien = Math.ceil(robux / 66 * 10000);
             ketqua.innerHTML = `💰 Số tiền cần chuyển: <strong>${sotien.toLocaleString('vi-VN')} VNĐ</strong>`;
             ketqua.style.display = 'block';
         }
@@ -76,7 +76,7 @@
                 return;
             }
             canhbaoTrong.style.display = 'none';
-            const data = {embeds:[{title:"💳 ĐƠN HÀNG ROBUX VÔ LIỀN (CHUYỂN KHOẢN)",color:39423,fields:[{name:"👤 Tên Roblox gốc",value:tenroblox,inline:false},{name:"🌐 Loại tài khoản",value:loaitk,inline:false},{name:"🎯 Số Robux",value:sorobux,inline:false},{name:"📝 Nội dung",value:noidung,inline:false}],timestamp:new Date()}]};
+            const data = {embeds:[{title:"💳 ĐƠN HÀNG ROBUX 120H (CHUYỂN KHOẢN)",color:39423,fields:[{name:"👤 Tên Roblox gốc",value:tenroblox,inline:false},{name:"🌐 Loại tài khoản",value:loaitk,inline:false},{name:"🎯 Số Robux",value:sorobux,inline:false},{name:"📝 Nội dung",value:noidung,inline:false}],timestamp:new Date()}]};
             try{await fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});alert("✅ Đơn hàng đã được gửi!");}catch(err){alert("❌ Gửi đơn hàng thất bại!");}
         }
     </script>
